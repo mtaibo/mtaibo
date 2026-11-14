@@ -17,7 +17,7 @@ I've been programming since I was a kid. These days most of what I write lives o
 
 ## ☁️ TPCloud: my personal cloud
 
-[**tpcloud**](https://github.com/mtaibo/tpcloud) is everything I self host under `migueltaibo.com`, in one repo. One Caddy gateway behind a Cloudflare Tunnel, one auth service with a single sign-on session across every service, each on its own path, my storage and photo backup, the web apps and the native app.
+[**tpcloud**](https://github.com/mtaibo/tpcloud) is everything I self host under `migueltaibo.com`, in one repo. One Caddy gateway behind a Cloudflare Tunnel, one auth service with a single sign-on session across every service, each on its own path, my storage and photo backup, the web apps and the native app. The whole server ships as one Linux file anyone can install from [tpcloud.migueltaibo.com](https://tpcloud.migueltaibo.com).
 
 <table>
 <tr>
@@ -55,9 +55,9 @@ Native iOS and macOS app that replaces the web frontends: Store, Photos, Home.<b
 <tr>
 <td colspan="2" valign="top">
 
-#### 🌐 [`gateway`](https://github.com/mtaibo/tpcloud/tree/main/services/gateway)
-Caddy reverse proxy that routes each path to its service on a shared Docker network, exposed only through Cloudflare Tunnel.<br/>
-<sub>Caddy · Docker Compose · Cloudflare</sub>
+#### 🌐 [`gateway`](https://github.com/mtaibo/tpcloud/tree/main/services/gateway) · [`cli`](https://github.com/mtaibo/tpcloud/tree/main/cli)
+Caddy reverse proxy that routes each path to its service, exposed only through Cloudflare Tunnel, and the `tpcloud` command: one static file that carries every service and runs, updates and backs up the server with nothing else installed.<br/>
+<sub>Caddy · Rust · Cloudflare</sub>
 
 </td>
 </tr>
