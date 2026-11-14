@@ -17,36 +17,36 @@ I've been programming since I was a kid. These days most of what I write lives o
 
 ## ☁️ TPCloud: my personal cloud
 
-[**tpcloud**](https://github.com/mtaibo/tpcloud) is the gateway to everything I self host under `migueltaibo.com`. One Caddy gateway behind a Cloudflare Tunnel, one auth service with a single sign-on session across every subdomain, and a set of modules that plug into it.
+[**tpcloud**](https://github.com/mtaibo/tpcloud) is everything I self host under `migueltaibo.com`, in one repo. One Caddy gateway behind a Cloudflare Tunnel, one auth service with a single sign-on session across every service, each on its own path, my storage and photo backup, the web apps and the native app.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-#### 🔐 [`auth`](https://github.com/mtaibo/tpcloud/tree/main/auth) · [`login`](https://github.com/mtaibo/tpcloud/tree/main/login)
-Authentication service with passkeys, password + TOTP, and sessions shared across all subdomains. Acts as an auth layer for every service.<br/>
+#### 🔐 [`auth`](https://github.com/mtaibo/tpcloud/tree/main/services/auth) · [`login`](https://github.com/mtaibo/tpcloud/tree/main/web/login)
+Authentication service with passkeys, password + TOTP, and sessions shared across every service. Acts as an auth layer for every service.<br/>
 <sub>Python · FastAPI · SQLModel · Vue 3</sub>
 
 </td>
 <td width="50%" valign="top">
 
-#### 👤 [`accounts`](https://github.com/mtaibo/tpcloud/tree/main/accounts) · [`cloud`](https://github.com/mtaibo/tpcloud/tree/main/cloud)
+#### 👤 [`accounts`](https://github.com/mtaibo/tpcloud/tree/main/web/accounts) · [`cloud`](https://github.com/mtaibo/tpcloud/tree/main/web/cloud)
 Account management (profile, security, active sessions, admin) and the cloud dashboard that ties every module together.<br/>
-<sub>Vue 3 · Tailwind </sub>
+<sub>Vue 3 · Vite</sub>
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-#### 🗂️ [`tpstore`](https://github.com/mtaibo/tpstore)
+#### 🗂️ [`store`](https://github.com/mtaibo/tpcloud/tree/main/services/store)
 My own storage and photo cloud: file browser, photo backup and share links.<br/>
 <sub>Python · FastAPI · SQLite · Vue 3</sub>
 
 </td>
 <td width="50%" valign="top">
 
-#### 📱 [`tpapp`](https://github.com/mtaibo/tpapp)
+#### 📱 [`apple`](https://github.com/mtaibo/tpcloud/tree/main/apple)
 Native iOS and macOS app that replaces the web frontends: Store, Photos, Home.<br/>
 <sub>Swift · SwiftUI</sub>
 
@@ -55,8 +55,8 @@ Native iOS and macOS app that replaces the web frontends: Store, Photos, Home.<b
 <tr>
 <td colspan="2" valign="top">
 
-#### 🌐 [`gateway`](https://github.com/mtaibo/tpcloud/tree/main/gateway)
-Caddy reverse proxy that routes each subdomain to its service on a shared Docker network, exposed only through Cloudflare Tunnel.<br/>
+#### 🌐 [`gateway`](https://github.com/mtaibo/tpcloud/tree/main/services/gateway)
+Caddy reverse proxy that routes each path to its service on a shared Docker network, exposed only through Cloudflare Tunnel.<br/>
 <sub>Caddy · Docker Compose · Cloudflare</sub>
 
 </td>
@@ -71,7 +71,7 @@ Caddy reverse proxy that routes each subdomain to its service on a shared Docker
 |---|---|---|
 | [`firmware`](https://github.com/mtaibo/tphome/tree/main/firmware) | Runs on the ESP8266 chips inside the switches: relays, motors, WiFi, binary MQTT protocol, OTA updates | C++ · Arduino |
 | [`api`](https://github.com/mtaibo/tphome/tree/main/api) | Device management, state persistence, MQTT orchestration, real-time WebSocket events, OTA firmware serving | Python · FastAPI · Mosquitto · SQLite |
-| [`frontend`](https://github.com/mtaibo/tphome/tree/main/frontend) | Interactive SVG floor plan to see and control every light and blind in real time | Vue 3 · Tailwind |
+| [`frontend`](https://github.com/mtaibo/tphome/tree/main/frontend) | Interactive SVG floor plan to see and control every light and blind in real time | Vue 3 · Pinia |
 
 ## 🏆 HackUDC 2026: Inditex challenge
 
