@@ -71,7 +71,7 @@ Caddy reverse proxy that routes each path to its service on a shared Docker netw
 |---|---|---|
 | [`firmware`](https://github.com/mtaibo/tphome/tree/main/firmware) | Runs on the ESP8266 chips inside the switches: relays, motors, WiFi, binary MQTT protocol, OTA updates | C++ · Arduino |
 | [`api`](https://github.com/mtaibo/tphome/tree/main/api) | Device management, state persistence, MQTT orchestration, real-time WebSocket events, OTA firmware serving | Python · FastAPI · Mosquitto · SQLite |
-| [`frontend`](https://github.com/mtaibo/tphome/tree/main/frontend) | Interactive SVG floor plan to see and control every light and blind in real time | Vue 3 · Pinia |
+| [`web/home`](https://github.com/mtaibo/tpcloud/tree/main/web/home) (in tpcloud) | Interactive SVG floor plan to see and control every light and blind in real time | Vue 3 · Pinia |
 
 ## 🏆 HackUDC 2026: Inditex challenge
 
