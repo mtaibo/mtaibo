@@ -13,9 +13,7 @@
 
 From a native app on the App Store to my own cloud on a Raspberry Pi and custom firmware for the switches at home.
 
-<table>
-<tr>
-<td width="58%" valign="middle">
+---
 
 ### [Grade](https://github.com/mtaibo/grade)
 <sub>iPhone · Mac · Apple Watch &nbsp;·&nbsp; Live on the App Store</sub>
@@ -26,17 +24,9 @@ Models real university course guides as a typed evaluation tree (minimums, caps,
 
 `Swift · SwiftUI · CloudKit · Swift Testing`
 
-[App Store](https://apps.apple.com/es/app/grade/id6829423794) &nbsp;·&nbsp; [Read more](https://www.migueltaibo.com/grade) &nbsp;·&nbsp; [Website](https://grade.migueltaibo.com)
+[App Store](https://apps.apple.com/es/app/grade/id6829423794) &nbsp;·&nbsp; [Read more](https://www.migueltaibo.com/grade) &nbsp;·&nbsp; [Website](https://grade.migueltaibo.com) &nbsp;·&nbsp; [Repository](https://github.com/mtaibo/grade)
 
-</td>
-<td width="42%" align="center" valign="middle">
-  <a href="https://www.migueltaibo.com/grade">
-    <img src="./assets/grade-pass.webp" width="118" alt="Grade — To pass" />&nbsp;&nbsp;<img src="./assets/grade-subjects.webp" width="118" alt="Grade — Subjects" />
-  </a>
-</td>
-</tr>
-<tr>
-<td width="58%" valign="middle">
+---
 
 ### [TPCloud](https://github.com/mtaibo/tpcloud)
 <sub>Personal cloud &nbsp;·&nbsp; Single Linux binary · active</sub>
@@ -49,19 +39,7 @@ One static Rust binary under `systemd` on a Raspberry Pi 5 — no Docker, no ope
 
 [Read more](https://www.migueltaibo.com/tpcloud) &nbsp;·&nbsp; [Download](https://tpcloud.migueltaibo.com) &nbsp;·&nbsp; [Repository](https://github.com/mtaibo/tpcloud)
 
-</td>
-<td width="42%" align="center" valign="middle">
-  <a href="https://www.migueltaibo.com/tpcloud">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/tpcloud-files-dark.webp" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/tpcloud-files-light.webp" />
-      <img src="./assets/tpcloud-files-light.webp" width="310" alt="TPCloud — Store" />
-    </picture>
-  </a>
-</td>
-</tr>
-<tr>
-<td width="58%" valign="middle">
+---
 
 ### [TPHome](https://github.com/mtaibo/tphome)
 <sub>Embedded & home automation &nbsp;·&nbsp; Running at home</sub>
@@ -74,18 +52,7 @@ Custom C++17 firmware with zero dynamic heap on 80 KB RAM running on `4 × ESP82
 
 [Read more](https://www.migueltaibo.com/tphome) &nbsp;·&nbsp; [Repository](https://github.com/mtaibo/tphome)
 
-</td>
-<td width="42%" align="center" valign="middle">
-  <a href="https://www.migueltaibo.com/tphome">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/tphome-map-dark.webp" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/tphome-map-light.webp" />
-      <img src="./assets/tphome-map-light.webp" width="290" alt="TPHome — Live floor plan" />
-    </picture>
-  </a>
-</td>
-</tr>
-</table>
+---
 
 ### Other work
 
