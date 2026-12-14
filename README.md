@@ -1,86 +1,120 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+  <img alt="Miguel Taibo — I build the software I use every day." src="./assets/hero-light.svg" width="640" />
+</picture>
 
-# Hi, I'm Miguel 👋
+<p>
+  <a href="https://www.migueltaibo.com"><strong>migueltaibo.com</strong></a> &nbsp;·&nbsp;
+  <a href="https://www.migueltaibo.com/cv/miguel-taibo-cv-en.pdf">Resume</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/migueltaibo/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="mailto:contact@migueltaibo.com">contact@migueltaibo.com</a>
+</p>
 
-**Software Engineering student at UDC · A Coruña, Spain**
-
-
-
-[![Website](https://img.shields.io/badge/migueltaibo.com-000000?style=flat&logo=cloudflare&logoColor=white)](https://migueltaibo.com)
-[![Email](https://img.shields.io/badge/contact@migueltaibo.com-000000?style=flat&logo=icloud&logoColor=white)](mailto:contact@migueltaibo.com)
-
-</div>
+From a native app on the App Store to my own cloud on a Raspberry Pi and custom firmware for the switches at home. I like understanding and building every layer myself — backend, systems architecture, firmware, and the interfaces that tie them together.
 
 ---
 
-I've been programming since I was a kid. These days most of what I write lives on my own server: a Raspberry Pi that runs my home automation system, my cloud storage and the services around them, all self hosted and built from scratch.
+## [Grade](https://github.com/mtaibo/grade)
 
-## ☁️ TPCloud: my personal cloud
+<sub>Native app for iPhone, Mac and Apple Watch &nbsp;·&nbsp; Live on the App Store</sub>
 
-[**tpcloud**](https://github.com/mtaibo/tpcloud) is everything I self host under `migueltaibo.com`, in one repo. One Caddy gateway behind a Cloudflare Tunnel, one auth service with a single sign-on session across every service, each on its own path, my storage and photo backup, the web apps and the native app. The whole server ships as one Linux file anyone can install from [tpcloud.migueltaibo.com](https://tpcloud.migueltaibo.com).
+**Knowing what you actually need on the final.**
+
+Generic planners break on real university rules: minimum exam marks to average in, grade caps when you miss a lab, ordinary and extraordinary sittings, and weights that depend on another grade. I modeled real UDC course guides as a typed evaluation tree, wrote the binary-search solver in pure Swift with 186+ unit tests decoupled from SwiftUI, and shipped it natively for iPhone, Mac and Apple Watch with private CloudKit sync — no external accounts, ads or tracking. Class schedules, subscribable calendars, widgets and an opt-in remote MCP server on Cloudflare Workers + D1 are in `main` for `v1.2`.
+
+`Swift · SwiftUI · CloudKit · Swift Testing · Cloudflare Workers`
+
+[App Store](https://apps.apple.com/es/app/grade/id6829423794) &nbsp;·&nbsp; [Read more](https://www.migueltaibo.com/grade) &nbsp;·&nbsp; [Website](https://grade.migueltaibo.com) &nbsp;·&nbsp; [Repository](https://github.com/mtaibo/grade)
+
+---
+
+## [TPCloud](https://github.com/mtaibo/tpcloud)
+
+<sub>Self-hosted personal cloud &nbsp;·&nbsp; Single Linux binary · active</sub>
+
+**A personal cloud in a single Linux binary.**
+
+I got tired of maintaining separate logins, ports and Docker Compose stacks on my Raspberry Pi 5. TPCloud bundles everything into one static Rust supervisor binary under `systemd` — no Docker, no open ports. Caddy routes each module behind one FastAPI auth service (`/login`, `/store`, `/photos`, `/home`, `/brain`), reachable over local LAN (mDNS + local CA), Tailscale or Cloudflare Tunnel, with native apps that auto-switch to the home network.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-#### 🔐 [`auth`](https://github.com/mtaibo/tpcloud/tree/main/services/auth) · [`login`](https://github.com/mtaibo/tpcloud/tree/main/web/login)
-Authentication service with passkeys, password + TOTP, and sessions shared across every service. Acts as an auth layer for every service.<br/>
-<sub>Python · FastAPI · SQLModel · Vue 3</sub>
+**[`gateway`](https://github.com/mtaibo/tpcloud/tree/main/services/gateway) & [`auth`](https://github.com/mtaibo/tpcloud/tree/main/services/auth)**
+
+Caddy reverse proxy with `forward_auth` validation, WebAuthn passkeys, QR phone sign-in, password + TOTP, activity log and revocable sliding sessions.
+
+<sub>Caddy · Python · FastAPI · WebAuthn</sub>
 
 </td>
 <td width="50%" valign="top">
 
-#### 👤 [`accounts`](https://github.com/mtaibo/tpcloud/tree/main/web/accounts) · [`cloud`](https://github.com/mtaibo/tpcloud/tree/main/web/cloud)
-Account management (profile, security, active sessions, admin) and the cloud dashboard that ties every module together.<br/>
-<sub>Vue 3 · Vite</sub>
+**[`store`](https://github.com/mtaibo/tpcloud/tree/main/services/store) & [`photos`](https://github.com/mtaibo/tpcloud/tree/main/web/photos)**
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+Replacement for Google Drive and iCloud Photos: resumable chunked uploads, share links, built-in PDF viewer, on-demand folders and background iPhone photo backup.
 
-#### 🗂️ [`store`](https://github.com/mtaibo/tpcloud/tree/main/services/store)
-My own storage and photo cloud: file browser, photo backup and share links.<br/>
 <sub>Python · FastAPI · SQLite · Vue 3</sub>
 
 </td>
-<td width="50%" valign="top">
-
-#### 📱 [`apple`](https://github.com/mtaibo/tpcloud/tree/main/apple)
-Native iOS and macOS app that replaces the web frontends: Store, Photos, Home.<br/>
-<sub>Swift · SwiftUI</sub>
-
-</td>
 </tr>
 <tr>
-<td colspan="2" valign="top">
+<td width="50%" valign="top">
 
-#### 🌐 [`gateway`](https://github.com/mtaibo/tpcloud/tree/main/services/gateway) · [`cli`](https://github.com/mtaibo/tpcloud/tree/main/cli)
-Caddy reverse proxy that routes each path to its service, exposed only through Cloudflare Tunnel, and the `tpcloud` command: one static file that carries every service and runs, updates and backs up the server with nothing else installed.<br/>
-<sub>Caddy · Rust · Cloudflare</sub>
+**[`brain`](https://github.com/mtaibo/tpcloud/tree/main/services/brain)**
+
+Git-backed Markdown second brain with a web graph UI and an HTTP MCP server (OAuth 2.1) exposing branch-scoped notes, tasks, calendars, files and repos to AI assistants.
+
+<sub>Python · FastAPI · MCP · OAuth 2.1 · SQLite FTS5</sub>
+
+</td>
+<td width="50%" valign="top">
+
+**[`apple`](https://github.com/mtaibo/tpcloud/tree/main/apple), [`desktop`](https://github.com/mtaibo/tpcloud/tree/main/desktop) & [`cli`](https://github.com/mtaibo/tpcloud/tree/main/cli)**
+
+Native SwiftUI app for iPhone and Mac, Rust/iced desktop app for Linux, and the `tpcloud` command that installs, supervises, backs up and updates the whole server.
+
+<sub>Swift · SwiftUI · Rust · iced · ratatui</sub>
 
 </td>
 </tr>
 </table>
 
-## 🏠 TPHome: home automation end to end system
+`Rust · Python · FastAPI · Caddy · Vue 3 · SwiftUI`
 
-[**tphome**](https://github.com/mtaibo/tphome) started because I was tired of needing a different app for every device in my house. So I replaced the factory firmware on commercial blind controllers and light switches with my own, and built the whole stack on top. It runs entirely on my local network.
-
-| Layer | What it does | Stack |
-|---|---|---|
-| [`firmware`](https://github.com/mtaibo/tphome/tree/main/firmware) | Runs on the ESP8266 chips inside the switches: relays, motors, WiFi, binary MQTT protocol, OTA updates | C++ · Arduino |
-| [`api`](https://github.com/mtaibo/tphome/tree/main/api) | Device management, state persistence, MQTT orchestration, real-time WebSocket events, OTA firmware serving | Python · FastAPI · Mosquitto · SQLite |
-| [`web/home`](https://github.com/mtaibo/tpcloud/tree/main/web/home) (in tpcloud) | Interactive SVG floor plan to see and control every light and blind in real time | Vue 3 · Pinia |
-
-## 🏆 HackUDC 2026: Inditex challenge
-
-[**hackUDC26_reto_inditex**](https://github.com/mtaibo/hackUDC26_reto_inditex) · Visual fashion search built with my team in one weekend. Upload a photo of a garment and get the most similar products in the catalogue, using a fine-tuned CLIP model for image embeddings and FAISS for nearest-neighbour search. Served by a FastAPI backend with a vanilla web frontend, all in Docker.
-
-<sub>Python · PyTorch · OpenCLIP · FAISS · FastAPI · Docker</sub>
+[Read more](https://www.migueltaibo.com/tpcloud) &nbsp;·&nbsp; [Download](https://tpcloud.migueltaibo.com) &nbsp;·&nbsp; [Repository](https://github.com/mtaibo/tpcloud)
 
 ---
 
-<div align="center">
-<sub>Also see: <a href="https://github.com/mtaibo/dotfiles">dotfiles</a> (Nix flakes for my devices) · <a href="https://github.com/mtaibo/udc">udc</a> (university coursework) · <a href="https://github.com/mtaibo/portfolio">portfolio</a> (migueltaibo.com)</sub>
-</div>
+## [TPHome](https://github.com/mtaibo/tphome)
+
+<sub>Embedded & home automation &nbsp;·&nbsp; Running at home</sub>
+
+**No vendor cloud for the switches on my walls.**
+
+I replaced the factory firmware on the blind controllers (`4 × ESP8266`) and wall light switches (`13 × BK7231N`) in my house and wrote every layer above them from scratch. Custom C++17 firmware runs with zero dynamic heap on 80 KB RAM, local OTA updates, multi-way master/satellite switching, 2-second hold scenes and a hardware admin lock. Devices talk to a local Mosquitto broker over a two-byte binary MQTT protocol; the FastAPI + SQLite backend ships bundled inside TPCloud and drives a live SVG floor plan over WebSocket in [`web/home`](https://github.com/mtaibo/tpcloud/tree/main/web/home) and the native apps.
+
+<sub>`Switch (ESP8266 · BK7231N)` &nbsp;—&nbsp; `Broker (MQTT · 2 bytes)` &nbsp;—&nbsp; `API (FastAPI · SQLite)` &nbsp;—&nbsp; `Panel (Vue · WebSocket)`</sub>
+
+`C++17 · ESP8266 · BK7231N · MQTT · FastAPI · Vue 3`
+
+[Read more](https://www.migueltaibo.com/tphome) &nbsp;·&nbsp; [Repository](https://github.com/mtaibo/tphome)
+
+---
+
+## Other work
+
+| Project | What it is | Stack |
+|---|---|---|
+| **[dotfiles](https://github.com/mtaibo/dotfiles)** | Single Nix flake keeping my MacBook (`nix-darwin`), NixOS Hyprland desktop & laptop (Lanzaboote) and Raspberry Pi reproducible with one `update` command. | `Nix · NixOS · nix-darwin` |
+| **[hackUDC26_reto_inditex](https://github.com/mtaibo/hackUDC26_reto_inditex)** | Inditex challenge built in one weekend: visual fashion search indexing 4,012 catalogue items with fine-tuned OpenCLIP ViT-B/32 and FAISS, trained on CPU. | `Python · PyTorch · CLIP · FAISS` |
+| **[udc](https://github.com/mtaibo/udc)** | Software Engineering coursework at UDC: data structures, algorithms, software design, computer architecture and operating systems. | `C · Java · ARM` |
+| **[portfolio](https://github.com/mtaibo/portfolio)** | Source of [migueltaibo.com](https://www.migueltaibo.com) and its matching single-page EN/ES Swiss A4 resume generator. | `Vue 3 · Vite · Cloudflare` |
+
+---
+
+### I like knowing what happens underneath.
+
+I started writing Python at twelve and moved into Linux and networking soon after. Almost everything here started as a real annoyance: university grading rules that don't fit a generic app, scattered logins on my server, or wall switches tied to a vendor's cloud. Backend, systems architecture and low-level plumbing are what I enjoy most, though I still build the interfaces myself so the whole thing feels finished.
+
+<sub>Looking for a job or an internship &nbsp;·&nbsp; A Coruña, Spain &nbsp;·&nbsp; <a href="https://www.migueltaibo.com/story">Read my story</a> &nbsp;·&nbsp; <a href="https://www.migueltaibo.com/cv/miguel-taibo-cv-en.pdf">Resume</a> &nbsp;·&nbsp; <a href="mailto:contact@migueltaibo.com">contact@migueltaibo.com</a></sub>
