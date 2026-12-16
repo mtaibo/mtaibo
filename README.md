@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-  <img alt="Miguel Taibo — I build the software I use every day." src="./assets/hero-light.svg" width="640" />
+  <img alt="Miguel Taibo: I build the software I use every day." src="./assets/hero-light.svg" width="840" />
 </picture>
 
 <p>
@@ -20,7 +20,7 @@ From a native app on the App Store to my own cloud on a Raspberry Pi and custom 
 
 **Knowing what you actually need on the final.**
 
-Models real university course guides as a typed evaluation tree (minimums, caps, formulas, sittings) with a pure Swift binary-search solver (186+ tests) and private CloudKit sync — no accounts, ads or tracking. Schedules, subscribable calendars and an opt-in remote MCP server are in `main` for `v1.2`.
+Models real university course guides as a typed evaluation tree (minimums, caps, formulas, sittings) with a pure Swift binary-search solver (186+ tests) and private CloudKit sync, with no accounts, ads or tracking. Schedules, subscribable calendars and an opt-in remote MCP server are in `main` for `v1.2`.
 
 `Swift · SwiftUI · CloudKit · Swift Testing`
 
@@ -33,7 +33,7 @@ Models real university course guides as a typed evaluation tree (minimums, caps,
 
 **A personal cloud in a single Linux binary.**
 
-One static Rust binary under `systemd` on a Raspberry Pi 5 — no Docker, no open ports. Caddy routes [`auth`](https://github.com/mtaibo/tpcloud/tree/main/services/auth) (passkeys, QR, TOTP), [`store`](https://github.com/mtaibo/tpcloud/tree/main/services/store) & [`photos`](https://github.com/mtaibo/tpcloud/tree/main/web/photos) (resumable uploads, iPhone backup, FUSE), [`brain`](https://github.com/mtaibo/tpcloud/tree/main/services/brain) (git Markdown second brain over MCP + OAuth 2.1), plus [`apple`](https://github.com/mtaibo/tpcloud/tree/main/apple), [`desktop`](https://github.com/mtaibo/tpcloud/tree/main/desktop) and [`cli`](https://github.com/mtaibo/tpcloud/tree/main/cli) clients over LAN, Tailscale or Cloudflare Tunnel.
+One static Rust binary under `systemd` on a Raspberry Pi 5, with no Docker and no open ports. Caddy routes [`auth`](https://github.com/mtaibo/tpcloud/tree/main/services/auth) (passkeys, QR, TOTP), [`store`](https://github.com/mtaibo/tpcloud/tree/main/services/store) and [`photos`](https://github.com/mtaibo/tpcloud/tree/main/web/photos) (resumable uploads, iPhone backup, FUSE), [`brain`](https://github.com/mtaibo/tpcloud/tree/main/services/brain) (git Markdown second brain over MCP + OAuth 2.1), plus [`apple`](https://github.com/mtaibo/tpcloud/tree/main/apple), [`desktop`](https://github.com/mtaibo/tpcloud/tree/main/desktop) and [`cli`](https://github.com/mtaibo/tpcloud/tree/main/cli) clients over LAN, Tailscale or Cloudflare Tunnel.
 
 `Rust · Python · FastAPI · Caddy · Vue 3 · SwiftUI`
 
@@ -42,7 +42,7 @@ One static Rust binary under `systemd` on a Raspberry Pi 5 — no Docker, no ope
 ---
 
 ### [TPHome](https://github.com/mtaibo/tphome)
-<sub>Embedded & home automation &nbsp;·&nbsp; Running at home</sub>
+<sub>Embedded &amp; home automation &nbsp;·&nbsp; Running at home</sub>
 
 **No vendor cloud for the switches on my walls.**
 
@@ -56,14 +56,23 @@ Custom C++17 firmware with zero dynamic heap on 80 KB RAM running on `4 × ESP82
 
 ### Other work
 
-| Project | What it is | Stack |
-|---|---|---|
-| **[dotfiles](https://github.com/mtaibo/dotfiles)** | Single Nix flake keeping MacBook (`nix-darwin`), NixOS Hyprland desktop & laptop and Raspberry Pi reproducible with one `update`. | `Nix · NixOS · nix-darwin` |
-| **[hackUDC26_reto_inditex](https://github.com/mtaibo/hackUDC26_reto_inditex)** | Inditex challenge in one weekend: visual fashion search over 4,012 items with fine-tuned OpenCLIP ViT-B/32 and FAISS. | `Python · PyTorch · CLIP · FAISS` |
-| **[udc](https://github.com/mtaibo/udc)** | Software Engineering coursework at UDC: data structures, algorithms, software design, architecture and operating systems. | `C · Java · ARM` |
-| **[portfolio](https://github.com/mtaibo/portfolio)** | Source of [migueltaibo.com](https://www.migueltaibo.com) and its matching EN/ES Swiss A4 resume generator. | `Vue 3 · Vite · Cloudflare` |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/other-work-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/other-work-light.svg" />
+  <img alt="Other public repositories: dotfiles, hackUDC26_reto_inditex, udc and portfolio." src="./assets/other-work-light.svg" width="840" />
+</picture>
+
+<p>
+  <sub>
+    <strong>Repositories</strong> &nbsp;·&nbsp;
+    <a href="https://github.com/mtaibo/dotfiles">dotfiles</a> &nbsp;·&nbsp;
+    <a href="https://github.com/mtaibo/hackUDC26_reto_inditex">hackUDC26_reto_inditex</a> &nbsp;·&nbsp;
+    <a href="https://github.com/mtaibo/udc">udc</a> &nbsp;·&nbsp;
+    <a href="https://github.com/mtaibo/portfolio">portfolio</a>
+  </sub>
+</p>
 
 ---
 
-<sub>I started writing Python at twelve and enjoy backend, systems architecture and low-level plumbing — building the interfaces myself so everything feels finished.</sub><br/>
+<sub>I started writing Python at twelve and enjoy backend, systems architecture and low-level plumbing, building the interfaces myself so everything feels finished.</sub><br/>
 <sub>Looking for a job or an internship &nbsp;·&nbsp; A Coruña, Spain &nbsp;·&nbsp; <a href="https://www.migueltaibo.com/story">Read my story</a> &nbsp;·&nbsp; <a href="https://www.migueltaibo.com/cv/miguel-taibo-cv-en.pdf">Resume</a> &nbsp;·&nbsp; <a href="mailto:contact@migueltaibo.com">contact@migueltaibo.com</a></sub>
